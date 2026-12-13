@@ -4,7 +4,7 @@ Implementation scope: **Part B (mandatory) + Part C** from the supplied assignme
 
 ## Features
 
-### Part B – Brew Buddy
+### Brew Buddy
 - Knowledge base in `kb/` (20 entries).
 - Original whole-KB baseline in `brew_buddy/baseline.py`.
 - Retrieval-optimized assistant in `brew_buddy/optimized.py`.
@@ -12,7 +12,7 @@ Implementation scope: **Part B (mandatory) + Part C** from the supplied assignme
 - 15-question evaluation set and expected-answer rubric.
 - Evaluation runner records token usage, latency, estimated cost inputs, and manual quality scores.
 
-### Part C – Order support
+### Order support
 - Deterministic generator for 1,000 orders and sample tickets (with consistent customer phone-to-name mapping).
 - SQLite-backed order lookup by phone, order ID, or AWB, plus status and ticket channel filters.
 - Dashboard summary statistics (total, packed, shipped, delivered, returned, delayed shipments, open tickets).
