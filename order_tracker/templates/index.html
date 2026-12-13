@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Daily Brew Support Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">DAILY BREW · INTERNAL TOOLS</p>
+      <h1>Support Desk</h1>
+      <p class="muted">Order lookup, status transitions, and customer ticket assistance</p>
+    </div>
+    <span class="pill">Demo workspace</span>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, m in messages %}
+        <div class="notice {{ 'notice-error' if category == 'error' else '' }}">{{ m }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <section class="stats-grid" aria-label="Order and ticket summary statistics">
+    <a class="stat-card" href="{{ url_for('dashboard') }}">
+      <span class="stat-label">Total orders</span>
+      <strong class="stat-value">{{ stats.total_orders }}</strong>
+    </a>
+    <a class="stat-card" href="{{ url_for('dashboard', status='packed') }}">
+      <span class="stat-label">Packed</span>
+      <strong class="stat-value">{{ stats.packed }}</strong>
+    </a>
+    <a class="stat-card" href="{{ url_for('dashboard', status='shipped') }}">
+      <span class="stat-label">Shipped</span>
+      <strong class="stat-value">{{ stats.shipped }}</strong>
+    </a>
+    <a class="stat-card" href="{{ url_for('dashboard', status='delivered') }}">
+      <span class="stat-label">Delivered</span>
+      <strong class="stat-value">{{ stats.delivered }}</strong>
+    </a>
+    <a class="stat-card" href="{{ url_for('dashboard', status='returned') }}">
+      <span class="stat-label">Returned</span>
+      <strong class="stat-value">{{ stats.returned }}</strong>
+    </a>
+    <a class="stat-card" href="#delayed-panel">
+      <span class="stat-label">Delayed (&gt;7d)</span>
+      <strong class="stat-value">{{ stats.delayed }}</strong>
+    </a>
+    <a class="stat-card" href="#tickets-panel">
+      <span class="stat-label">Open tickets</span>
+      <strong class="stat-value">{{ stats.open_tickets }}</strong>
+    </a>
+  </section>
+
+  <section class="panel">
+    <h2>Find &amp; manage orders</h2>
+    <form method="get" class="search">
+      <input name="q" value="{{ q }}" placeholder="Phone number, Order ID or AWB" aria-label="Search orders">
+      <select name="status" aria-label="Filter by order status">
+        <option value="">All statuses</option>
+        {% for st in valid_statuses %}
+          <option value="{{ st }}" {{ 'selected' if status_filter == st else '' }}>{{ st|capitalize }}</option>
+        {% endfor %}
+      </select>
+      {% if channel_filter %}<input type="hidden" name="channel" value="{{ channel_filter }}">{% endif %}
+      {% if multiple_only %}<input type="hidden" name="multiple_only" value="1">{% endif %}
+      <button type="submit">Search</button>
+      {% if q or status_filter %}
+        <a class="btn-secondary" href="{{ url_for('dashboard') }}">Clear</a>
+      {% endif %}
+    </form>
+
+    {% if q or status_filter %}
+      <h3>
+        {% if q and status_filter %}
+          Search results for "{{ q }}" ({{ status_filter }})
+        {% elif q %}
+          Search results for "{{ q }}"
+        {% else %}
+          Newest {{ status_filter }} orders (showing up to 50)
+        {% endif %}
+      </h3>
+      {% if orders %}
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Product</th>
+                <th>Order Date</th>
+                <th>Status</th>
+                <th>AWB / Courier</th>
+                <th>Pincode</th>
+                <th>Update Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for o in orders %}
+                {% set next_statuses = allowed_transitions.get(o.status|lower, ()) %}
+                <tr>
+                  <td>
+                    <strong>{{ o.order_id }}</strong>
+                    {% if o.status_updated_at %}
+                      <br><small>Updated: {{ o.status_updated_at }}</small>
+                    {% endif %}
+                  </td>
+                  <td>{{ o.customer_name }}</td>
+                  <td><a href="{{ url_for('dashboard', q=o.customer_phone) }}">{{ o.customer_phone }}</a></td>
+                  <td>
+                    {{ o.items }}<br>
+                    <small>₹{{ '%.0f'|format(o.total) if o.total is not none and o.total == o.total|int else ('%.2f'|format(o.total) if o.total is not none else '0') }}</small>
+                  </td>
+                  <td>{{ o.created_at }}</td>
+                  <td><span class="status status-{{ o.status|lower }}">{{ o.status }}</span></td>
+                  <td>{{ o.awb or '—' }}<br><small>{{ o.courier or '—' }}</small></td>
+                  <td>{{ o.pincode or '—' }}</td>
+                  <td>
+                    {% if next_statuses %}
+                      <form method="post" action="{{ url_for('change_order_status', order_id=o.order_id) }}" class="inline-status-form">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+                        {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+                        {% if channel_filter %}<input type="hidden" name="channel" value="{{ channel_filter }}">{% endif %}
+                        {% if multiple_only %}<input type="hidden" name="multiple_only" value="1">{% endif %}
+                        <select name="new_status" aria-label="New status for {{ o.order_id }}">
+                          {% for st in next_statuses %}
+                            <option value="{{ st }}">{{ st|capitalize }}</option>
+                          {% endfor %}
+                        </select>
+                        {% if o.status|lower == 'packed' %}
+                          <input name="awb" value="{{ o.awb or '' }}" placeholder="AWB required" aria-label="AWB for {{ o.order_id }}" class="compact-input">
+                          <input name="courier" value="{{ o.courier or '' }}" placeholder="Courier (optional)" aria-label="Courier for {{ o.order_id }}" class="compact-input">
+                        {% endif %}
+                        <button type="submit" class="compact-btn">Update</button>
+                      </form>
+                    {% else %}
+                      <small class="muted">Finalized</small>
+                    {% endif %}
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="muted">No matching order found.</p>
+      {% endif %}
+    {% else %}
+      <p class="muted helper-note">Enter a phone number, Order ID, or AWB above, or select a status filter to inspect and update orders.</p>
+    {% endif %}
+  </section>
+
+  <section class="panel" id="tickets-panel">
+    <div class="panel-header-row">
+      <h2>Open tickets · Suggested replies ({{ suggestions|length }})</h2>
+      <form method="get" class="filter-bar">
+        {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+        {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+        <select name="channel" aria-label="Filter tickets by channel">
+          <option value="">All channels</option>
+          {% for ch in valid_channels %}
+            <option value="{{ ch }}" {{ 'selected' if channel_filter == ch else '' }}>{{ ch|capitalize }}</option>
+          {% endfor %}
+        </select>
+        <label class="checkbox-label">
+          <input type="checkbox" name="multiple_only" value="1" {{ 'checked' if multiple_only else '' }}>
+          Multiple open tickets only
+        </label>
+        <button type="submit" class="compact-btn">Apply</button>
+      </form>
+    </div>
+
+    {% for s in suggestions %}
+      <article class="ticket">
+        <div class="tickethead">
+          <strong>
+            {{ s.ticket.ticket_id }} ·
+            <a href="{{ url_for('dashboard', q=s.ticket.customer_phone) }}">{{ s.ticket.customer_phone }}</a>
+          </strong>
+          <div class="badges">
+            {% if s.has_draft %}<span class="pill">Draft saved</span>{% endif %}
+            <span class="status">{{ s.ticket.channel }}</span>
+          </div>
+        </div>
+        <p>{{ s.ticket.message }}</p>
+        {% if s.order %}
+          <p class="muted">
+            Latest order: <a href="{{ url_for('dashboard', q=s.order.order_id) }}">{{ s.order.order_id }}</a>
+            · {{ s.order.customer_name }} · {{ s.order.status }} · {{ s.order.created_at }}
+          </p>
+        {% else %}
+          <p class="muted">No order found for this customer.</p>
+        {% endif %}
+        <form method="post" action="{{ url_for('save_reply') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <input type="hidden" name="ticket_id" value="{{ s.ticket.ticket_id }}">
+          {% if q %}<input type="hidden" name="q" value="{{ q }}">{% endif %}
+          {% if status_filter %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+          {% if channel_filter %}<input type="hidden" name="channel" value="{{ channel_filter }}">{% endif %}
+          {% if multiple_only %}<input type="hidden" name="multiple_only" value="1">{% endif %}
+          <textarea name="reply" rows="3" aria-label="Reply for {{ s.ticket.ticket_id }}">{{ s.reply }}</textarea>
+          <button type="submit">Save edited reply</button>
+        </form>
+      </article>
+    {% else %}
+      <p class="muted">No open tickets match the active filter.</p>
+    {% endfor %}
+  </section>
+
+  <section class="grid">
+    <div class="panel" id="delayed-panel">
+      <h2>Delayed shipments</h2>
+      <p class="muted">Shipped more than 7 days ago and not delivered</p>
+      <strong class="count">{{ delayed|length }}</strong>
+      {% if delayed|length > 8 %}
+        <p class="muted">Showing oldest 8 of {{ delayed|length }}</p>
+      {% endif %}
+      {% for o in delayed[:8] %}
+        <p class="smallrow"><a href="{{ url_for('dashboard', q=o.order_id) }}">{{ o.order_id }}</a> · {{ o.customer_phone }} · {{ o.created_at }}</p>
+      {% else %}
+        <p class="muted">No delayed shipments.</p>
+      {% endfor %}
+    </div>
+
+    <div class="panel">
+      <h2>Multiple open tickets</h2>
+      <p class="muted">Customers with more than one open ticket</p>
+      <strong class="count">{{ multiple|length }}</strong>
+      {% for t in multiple %}
+        <p class="smallrow"><a href="{{ url_for('dashboard', q=t.customer_phone) }}">{{ t.customer_phone }}</a> · {{ t.open_count }} open tickets</p>
+      {% else %}
+        <p class="muted">No customers with multiple open tickets.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <footer>Daily Brew Support Desk · Sample assignment data · Replies are not sent externally · Authentication required before production use</footer>
+</main>
+</body>
+</html>

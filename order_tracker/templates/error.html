@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{ code }} · Daily Brew Support Desk</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <p class="eyebrow">DAILY BREW · INTERNAL TOOLS</p>
+      <h1>Support Desk</h1>
+    </div>
+    <span class="pill">Error {{ code }}</span>
+  </header>
+  <section class="panel">
+    <h2>{{ title }}</h2>
+    <p class="muted">{{ message }}</p>
+    <p><a class="btn-link" href="{{ url_for('dashboard') }}">Return to dashboard</a></p>
+  </section>
+</main>
+</body>
+</html>

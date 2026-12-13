@@ -1,0 +1,81 @@
+ticket_id,customer_phone,created_at,channel,message,status
+T501,9876500011,2026-11-26T11:00:00,whatsapp,where is my order??,open
+T502,9876500033,2026-11-26T12:30:00,email,"I never got my coffee, refund please",open
+T504,9876500041,2026-11-22T09:00,email,Please share my tracking update,closed
+T505,9876500046,2026-11-26T09:00,web,I need help with my order,closed
+T506,9876500062,2026-12-07T09:00,whatsapp,My parcel is delayed,open
+T507,9876500064,2026-12-03T09:00,whatsapp,I need help with my order,open
+T508,9876500103,2026-12-10T09:00,whatsapp,My parcel is delayed,open
+T509,9876500098,2026-11-30T09:00,email,Please share my tracking update,open
+T510,9876500136,2026-11-28T09:00,web,I need help with my order,open
+T511,9876500020,2026-12-02T09:00,web,Please share my tracking update,closed
+T512,9876500008,2026-12-05T09:00,email,I need help with my order,closed
+T513,9876500075,2026-12-06T09:00,email,I need help with my order,open
+T514,9876500104,2026-12-07T09:00,email,My parcel is delayed,closed
+T515,9876500145,2026-11-23T09:00,whatsapp,Please share my tracking update,closed
+T516,9876500090,2026-11-22T09:00,whatsapp,My parcel is delayed,open
+T517,9876500110,2026-11-22T09:00,web,I need help with my order,open
+T518,9876500044,2026-12-10T09:00,web,I need help with my order,open
+T519,9876500008,2026-12-05T09:00,web,I need help with my order,open
+T520,9876500111,2026-11-24T09:00,email,I need help with my order,open
+T521,9876500107,2026-12-08T09:00,email,I need help with my order,closed
+T522,9876500044,2026-11-29T09:00,web,My parcel is delayed,open
+T523,9876500027,2026-12-10T09:00,web,I need help with my order,open
+T524,9876500045,2026-11-27T09:00,whatsapp,My parcel is delayed,open
+T525,9876500005,2026-12-05T09:00,web,My parcel is delayed,open
+T526,9876500140,2026-11-24T09:00,whatsapp,My parcel is delayed,closed
+T527,9876500127,2026-12-06T09:00,email,Please share my tracking update,open
+T528,9876500073,2026-11-28T09:00,whatsapp,I need help with my order,open
+T529,9876500139,2026-11-25T09:00,web,Please share my tracking update,closed
+T530,9876500065,2026-12-03T09:00,web,Please share my tracking update,open
+T531,9876500055,2026-12-02T09:00,web,Please share my tracking update,open
+T532,9876500025,2026-11-21T09:00,whatsapp,I need help with my order,open
+T533,9876500074,2026-12-02T09:00,whatsapp,My parcel is delayed,open
+T534,9876500063,2026-11-29T09:00,whatsapp,I need help with my order,open
+T535,9876500057,2026-11-21T09:00,web,I need help with my order,closed
+T536,9876500009,2026-11-21T09:00,whatsapp,I need help with my order,open
+T537,9876500111,2026-11-28T09:00,web,My parcel is delayed,open
+T538,9876500107,2026-11-25T09:00,email,My parcel is delayed,closed
+T539,9876500135,2026-11-23T09:00,email,My parcel is delayed,open
+T540,9876500083,2026-11-28T09:00,whatsapp,My parcel is delayed,closed
+T541,9876500083,2026-12-08T09:00,whatsapp,I need help with my order,closed
+T542,9876500088,2026-12-01T09:00,email,I need help with my order,open
+T543,9876500066,2026-11-30T09:00,web,Please share my tracking update,open
+T544,9876500116,2026-11-24T09:00,email,I need help with my order,open
+T545,9876500031,2026-12-07T09:00,whatsapp,I need help with my order,open
+T546,9876500010,2026-12-05T09:00,whatsapp,My parcel is delayed,open
+T547,9876500136,2026-11-30T09:00,web,I need help with my order,open
+T548,9876500125,2026-12-10T09:00,email,I need help with my order,open
+T549,9876500093,2026-11-23T09:00,whatsapp,My parcel is delayed,open
+T550,9876500143,2026-12-11T09:00,whatsapp,I need help with my order,open
+T551,9876500040,2026-11-30T09:00,web,My parcel is delayed,open
+T552,9876500116,2026-12-05T09:00,email,Please share my tracking update,closed
+T553,9876500014,2026-12-01T09:00,whatsapp,My parcel is delayed,open
+T554,9876500017,2026-11-21T09:00,web,Please share my tracking update,open
+T555,9876500099,2026-12-05T09:00,whatsapp,My parcel is delayed,closed
+T556,9876500082,2026-11-21T09:00,whatsapp,My parcel is delayed,closed
+T557,9876500090,2026-12-10T09:00,whatsapp,Please share my tracking update,open
+T558,9876500071,2026-11-26T09:00,whatsapp,I need help with my order,open
+T559,9876500063,2026-12-03T09:00,email,I need help with my order,open
+T560,9876500135,2026-11-27T09:00,web,Please share my tracking update,open
+T561,9876500101,2026-11-21T09:00,email,Please share my tracking update,closed
+T562,9876500011,2026-12-06T09:00,email,I need help with my order,closed
+T563,9876500002,2026-12-07T09:00,email,I need help with my order,open
+T564,9876500149,2026-12-04T09:00,email,Please share my tracking update,open
+T565,9876500074,2026-12-11T09:00,whatsapp,I need help with my order,open
+T566,9876500019,2026-11-23T09:00,email,Please share my tracking update,open
+T567,9876500108,2026-12-05T09:00,web,Please share my tracking update,open
+T568,9876500109,2026-12-06T09:00,web,Please share my tracking update,closed
+T569,9876500133,2026-11-23T09:00,web,Please share my tracking update,open
+T570,9876500092,2026-11-23T09:00,email,Please share my tracking update,open
+T571,9876500034,2026-12-11T09:00,whatsapp,My parcel is delayed,open
+T572,9876500118,2026-12-08T09:00,web,I need help with my order,open
+T573,9876500009,2026-11-25T09:00,email,My parcel is delayed,open
+T574,9876500089,2026-11-28T09:00,email,Please share my tracking update,open
+T575,9876500084,2026-12-02T09:00,web,Please share my tracking update,open
+T576,9876500139,2026-11-30T09:00,web,I need help with my order,open
+T577,9876500078,2026-12-11T09:00,email,Please share my tracking update,open
+T578,9876500142,2026-11-26T09:00,web,I need help with my order,open
+T579,9876500068,2026-12-05T09:00,whatsapp,I need help with my order,open
+T580,9876500139,2026-12-05T09:00,whatsapp,My parcel is delayed,closed
+T581,9876500099,2026-11-27T09:00,whatsapp,Please share my tracking update,open
